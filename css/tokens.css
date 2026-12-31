@@ -1,0 +1,73 @@
+/* Tokens do sistema: cores, tipografia, raios e sombras.
+   O tema escuro é aplicado por html[data-theme="dark"] (chave "invcerimonial-tema"). */
+:root {
+  color-scheme: light;
+  --bg: #f5f6f8;
+  --bg-sunken: #eceff3;
+  --surface: #ffffff;
+  --surface-2: #f9fafb;
+  --ink: #0f1b2a;
+  --ink-2: #334155;
+  --muted: #64748b;
+  --line: #e4e8ed;
+  --line-strong: #d3dae3;
+
+  --primary: #13325b;
+  --primary-hover: #0c2645;
+  --primary-ink: #ffffff;
+  --primary-soft: #e9eff7;
+  --gold: #b08a3e;
+  --gold-soft: #f6efe0;
+
+  --ok: #157347;      --ok-soft: #e6f4ec;
+  --warn: #8f5400;    --warn-soft: #fcf1de;
+  --danger: #b42318;  --danger-soft: #fdeceb;
+  --info: #1f5f8b;    --info-soft: #e6eff7;
+
+  --ring: rgba(19, 50, 91, .32);
+  --overlay: rgba(9, 16, 28, .46);
+  --shadow-sm: 0 1px 2px rgba(15, 27, 42, .05);
+  --shadow-md: 0 1px 2px rgba(15, 27, 42, .04), 0 6px 18px -6px rgba(15, 27, 42, .12);
+  --shadow-lg: 0 28px 60px -16px rgba(15, 27, 42, .32);
+
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 14px;
+
+  --font: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'Geist Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+
+  --sidebar-w: 252px;
+  --topbar-h: 60px;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0a0f18;
+  --bg-sunken: #070b12;
+  --surface: #101826;
+  --surface-2: #0d1420;
+  --ink: #e6ebf2;
+  --ink-2: #c2cbd7;
+  --muted: #8b98a9;
+  --line: #1d2839;
+  --line-strong: #2a374b;
+
+  --primary: #3c6ead;
+  --primary-hover: #4b7fc1;
+  --primary-ink: #ffffff;
+  --primary-soft: #142339;
+  --gold: #d3b46c;
+  --gold-soft: #2a2415;
+
+  --ok: #52c48d;      --ok-soft: #0f2a1f;
+  --warn: #e8b35a;    --warn-soft: #2e2311;
+  --danger: #f27c72;  --danger-soft: #34171b;
+  --info: #79b2de;    --info-soft: #11263a;
+
+  --ring: rgba(121, 178, 222, .42);
+  --overlay: rgba(0, 0, 0, .6);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .3);
+  --shadow-md: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 22px -8px rgba(0, 0, 0, .5);
+  --shadow-lg: 0 28px 60px -16px rgba(0, 0, 0, .7);
+}

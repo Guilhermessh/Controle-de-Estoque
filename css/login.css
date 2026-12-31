@@ -1,0 +1,46 @@
+.login { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); min-height: 100vh; min-height: 100dvh; }
+
+/* Painel institucional: a grade lembra as portas numeradas dos armários do acervo. */
+.login-brand {
+  position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;
+  padding: 36px 44px; background: #0f2a4c; color: #e8eef6;
+}
+.login-brand .marca { position: relative; z-index: 1; display: flex; align-items: center; gap: 12px; }
+.login-brand .marca .brand-mark { width: 42px; height: 42px; background: #f3ead6; box-shadow: none; }
+.login-brand .marca strong { display: block; font-size: 14.5px; font-weight: 600; }
+.login-brand .marca span { display: block; font-size: 12.5px; color: #9fb3cb; }
+
+.portas {
+  position: absolute; inset: 112px -40px 250px 44px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px;
+  opacity: .9; pointer-events: none;
+}
+.portas div { position: relative; border: 1px solid rgba(232, 238, 246, .10); border-radius: 8px; }
+.portas div::before { content: ""; position: absolute; top: 10%; bottom: 10%; left: 50%; width: 1px; background: rgba(232, 238, 246, .08); }
+.portas div span { position: absolute; left: 10px; top: 8px; font: 500 11px var(--mono); color: rgba(232, 238, 246, .28); }
+.portas div.ouro { border-color: rgba(211, 180, 108, .45); }
+.portas div.ouro span { color: #d3b46c; }
+
+.login-brand .texto { position: relative; z-index: 1; max-width: 420px; }
+.login-brand h1 { font-size: 30px; font-weight: 600; letter-spacing: -.03em; line-height: 1.12; color: #fff; }
+.login-brand p { margin-top: 12px; font-size: 14px; color: #a9bcd2; line-height: 1.6; }
+.login-brand .rodape { position: relative; z-index: 1; font-size: 12px; color: #7d93ad; }
+
+.login-form { display: grid; place-items: center; padding: 40px 24px; background: var(--bg); }
+.login-card { width: 100%; max-width: 380px; }
+.login-card .marca-mobile { display: none; align-items: center; gap: 10px; margin-bottom: 28px; }
+.login-card h2 { font-size: 22px; font-weight: 600; letter-spacing: -.025em; }
+.login-card .sub { margin-top: 6px; font-size: 13.5px; color: var(--muted); }
+.login-card form { display: grid; gap: 16px; margin-top: 28px; }
+.login-card .btn { height: 40px; }
+.senha-wrap { position: relative; }
+.senha-wrap .input { padding-right: 40px; }
+.senha-wrap button { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; display: grid; place-items: center; border-radius: 6px; color: var(--muted); }
+.senha-wrap button:hover { color: var(--ink); background: var(--bg-sunken); }
+.login-card .nota { margin-top: 24px; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+.login-tema { position: fixed; top: 14px; right: 14px; }
+
+@media (max-width: 900px) {
+  .login { grid-template-columns: 1fr; }
+  .login-brand { display: none; }
+  .login-card .marca-mobile { display: flex; }
+}

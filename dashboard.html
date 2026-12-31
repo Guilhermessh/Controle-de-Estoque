@@ -3,218 +3,56 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Controle de Estoque — Presidência Cerimonial</title>
+  <title>Acervo e estoque — Cerimonial da Presidência</title>
+  <script>
+    (() => {
+      let tema = null;
+      try { tema = localStorage.getItem("invcerimonial-tema"); } catch (e) {}
+      document.documentElement.dataset.theme = tema || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    })();
+  </script>
   <link rel="icon" type="image/png" href="https://www.tjrj.jus.br/documents/10136/0/logo-pjerj-azul.png/016f593b-4e10-5049-0665-7fcdc83b9c43?t=1666195485402" />
-
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1/src/index.js" defer></script>
-  <link rel="stylesheet" href="css/dashboard.css" />
-  
-  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
-  
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/app.css" />
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
 </head>
 <body>
-
-<div class="app-layout">
-
-  <!-- ═══════════════ SIDEBAR ═══════════════ -->
-  <aside class="sidebar" id="sidebar">
-    <div class="sidebar-logo">
-      <div class="logo-icone">
-        <img src="https://www.tjrj.jus.br/documents/10136/0/logo-pjerj-azul.png/016f593b-4e10-5049-0665-7fcdc83b9c43?t=1666195485402" alt="Logo PJERJ" />
+  <div class="app" id="app">
+    <aside class="sidebar" id="sidebar" aria-label="Navegação">
+      <div class="brand">
+        <div class="brand-mark"><img src="https://www.tjrj.jus.br/documents/10136/0/logo-pjerj-azul.png/016f593b-4e10-5049-0665-7fcdc83b9c43?t=1666195485402" alt="Logo PJERJ" /></div>
+        <div class="brand-text"><strong>Cerimonial</strong><span>Acervo e estoque</span></div>
       </div>
-      <div class="logo-texto">
-        <h1>Presidência<br/>Cerimonial</h1>
-        <span>CONTROLE DE ESTOQUE</span>
+      <nav class="nav" id="nav"></nav>
+      <div class="sidebar-foot">
+        <div class="user"><div class="avatar" id="user-avatar">·</div><span class="user-email truncate" id="user-email">carregando…</span></div>
+        <button class="nav-item btn-recolher" type="button" id="btn-recolher"><i data-lucide="panel-left"></i><span class="rotulo">Recolher menu</span></button>
+        <button class="nav-item" type="button" id="btn-sair"><i data-lucide="log-out"></i><span class="rotulo">Sair</span></button>
       </div>
+    </aside>
+
+    <div class="main">
+      <div id="demo-banner" class="demo-banner hidden"><i data-lucide="flask-conical"></i>Modo de teste: as alterações ficam só nesta aba e nada é gravado no sistema.</div>
+      <header class="topbar">
+        <button class="btn btn-ghost btn-icon btn-menu" type="button" id="btn-menu" aria-label="Abrir menu" aria-expanded="false"><i data-lucide="menu"></i></button>
+        <div class="crumbs" id="crumbs"></div>
+        <div class="top-actions">
+          <span class="sync" id="sync"><span class="dot"></span><span id="sync-texto">Conectando…</span></span>
+          <button class="search-trigger" type="button" id="btn-busca" aria-label="Buscar (Ctrl K)"><i data-lucide="search"></i><span>Buscar item ou ação</span><kbd>Ctrl K</kbd></button>
+          <button class="btn btn-ghost btn-icon" type="button" id="theme-toggle" aria-label="Alternar tema"><i data-lucide="moon"></i></button>
+          <button class="btn btn-primary" type="button" id="btn-nova-mov"><i data-lucide="arrow-right-left"></i><span>Nova movimentação</span></button>
+        </div>
+      </header>
+      <main class="page" id="view" tabindex="-1"></main>
     </div>
-    <nav class="sidebar-menu">
-      <div class="menu-label">Menu</div>
-      <button class="menu-item ativo" id="nav-dashboard" onclick="irPara('dashboard')">
-        <i class="ph ph-squares-four"></i> Dashboard
-      </button>
-      <button class="menu-item" id="nav-estoque" onclick="irPara('estoque')">
-        <i class="ph ph-package"></i> Estoque
-      </button>
-      <button class="menu-item" id="btn-exportar">
-        <i class="ph ph-file-csv"></i> Exportar CSV
-      </button>
-    </nav>
-    <div class="sidebar-footer">
-      <div class="user-info">
-        <div class="user-avatar" id="user-avatar">M</div>
-        <span class="user-email" id="user-email">carregando…</span>
-      </div>
-      <button class="btn-logout" id="btn-logout">
-        <i class="ph ph-sign-out"></i> Sair do sistema
-      </button>
-    </div>
-  </aside>
-
-  <!-- ═══════════════ ÁREA PRINCIPAL ═══════════════ -->
-  <div class="main-area">
-
-    <!-- TOPBAR -->
-    <header class="topbar">
-      <div class="topbar-titulo">
-        <h2 id="topbar-titulo-texto">Dashboard</h2>
-        <p id="data-atual"></p>
-      </div>
-      <div class="topbar-acoes">
-        <button class="btn-secondary" id="btn-exportar-top"><i class="ph ph-download-simple"></i> Exportar</button>
-        <button class="btn-primary" id="btn-novo-item"><i class="ph ph-plus"></i> Novo Item</button>
-      </div>
-    </header>
-
-    <!-- ═══ VIEW: DASHBOARD ═══ -->
-    <section class="section-view ativa" id="view-dashboard">
-
-      <!-- Cards resumo -->
-      <div class="resumo-cards">
-        <div class="card-resumo">
-          <div class="card-icone azul"><i class="ph ph-package"></i></div>
-          <div class="card-info">
-            <label>Total de itens</label>
-            <div class="valor" id="total-itens">0</div>
-            <div class="sub">cadastrados</div>
-          </div>
-        </div>
-        <div class="card-resumo">
-          <div class="card-icone dourado"><i class="ph ph-map-pin"></i></div>
-          <div class="card-info">
-            <label>Localizações</label>
-            <div class="valor" id="total-locais">0</div>
-            <div class="sub">distintas</div>
-          </div>
-        </div>
-        <div class="card-resumo" id="card-baixo-estoque">
-          <div class="card-icone verde"><i class="ph ph-warning"></i></div>
-          <div class="card-info">
-            <label>Estoque baixo</label>
-            <div class="valor" id="total-baixo">0</div>
-            <div class="sub">itens abaixo do mínimo</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Cards por localização -->
-      <div class="secao-titulo">
-        <div>
-          <h3>Itens por Localização</h3>
-          <p>VISUALIZE O ESTOQUE AGRUPADO POR LOCAL DE ARMAZENAMENTO</p>
-        </div>
-        <button class="btn-secondary" onclick="irPara('estoque')">
-          <i class="ph ph-list"></i> Ver lista completa
-        </button>
-      </div>
-      <div class="locais-grid" id="locais-grid">
-        <div class="locais-vazio">
-          <i class="ph ph-warehouse"></i>
-          <p>Nenhum item cadastrado ainda.</p>
-        </div>
-      </div>
-
-    </section>
-
-    <!-- ═══ VIEW: ESTOQUE ═══ -->
-    <section class="section-view" id="view-estoque">
-
-      <div class="filtros-barra">
-        <div class="campo-busca">
-          <i class="ph ph-magnifying-glass"></i>
-          <input type="search" id="busca" placeholder="Buscar por nome, categoria ou localização…" autocomplete="off" />
-        </div>
-        <select id="filtro-categoria">
-          <option value="todos">Todas as categorias</option>
-        </select>
-        <select id="filtro-local">
-          <option value="todos">Todas as localizações</option>
-        </select>
-      </div>
-
-      <div class="tabela-container">
-        <table>
-          <thead>
-            <tr>
-              <th>Item</th>
-              <th>Categoria</th>
-              <th>Quantidade</th>
-              <th>Mínimo</th>
-              <th>Status</th>
-              <th>Localização</th>
-              <th>Ações</th>
-            </tr>
-          </thead>
-          <tbody id="tabela-body"></tbody>
-        </table>
-        <div class="sem-itens" id="sem-itens">
-          <i class="ph ph-package"></i>
-          <p>Nenhum item encontrado.</p>
-        </div>
-      </div>
-
-    </section>
-
-  </div><!-- /main-area -->
-</div><!-- /app-layout -->
-
-<!-- ═══════════════ MODAL ═══════════════ -->
-<div class="modal-overlay" id="modal">
-  <div class="modal-box">
-    <div class="modal-header">
-      <h3 id="modal-titulo">Novo Item</h3>
-      <button class="btn-fechar" id="btn-fechar-modal"><i class="ph ph-x"></i></button>
-    </div>
-    <form id="form-item" novalidate>
-      <div class="modal-body">
-        <div class="form-grid">
-          <div class="form-campo span-2">
-            <label for="f-nome">Nome do item *</label>
-            <input type="text" id="f-nome" placeholder="Ex: Toalha de Mesa Branca" required />
-          </div>
-          <div class="form-campo">
-            <label for="f-categoria">Categoria *</label>
-            <input type="text" id="f-categoria" placeholder="Ex: Enxoval, Louça…" required />
-          </div>
-          <div class="form-campo">
-            <label for="f-unidade">Unidade</label>
-            <input type="text" id="f-unidade" placeholder="Ex: un., m², par" />
-          </div>
-          <div class="form-campo">
-            <label for="f-quantidade">Quantidade atual *</label>
-            <input type="number" id="f-quantidade" min="0" placeholder="0" required />
-          </div>
-          <div class="form-campo">
-            <label for="f-minimo">Quantidade mínima *</label>
-            <input type="number" id="f-minimo" min="0" placeholder="0" required />
-          </div>
-          <div class="form-campo span-2">
-            <label for="f-localizacao">Localização / Setor *</label>
-            <input type="text" id="f-localizacao" placeholder="Ex: Armário 01, Sala 02, Despensa…" />
-          </div>
-          <div class="form-campo span-2">
-            <label for="f-observacao">Observação</label>
-            <textarea id="f-observacao" placeholder="Informações adicionais…"></textarea>
-          </div>
-        </div>
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn-secondary" id="btn-cancelar">Cancelar</button>
-        <button type="submit" class="btn-primary" id="btn-salvar">
-          <i class="ph ph-floppy-disk"></i> Salvar Item
-        </button>
-      </div>
-    </form>
   </div>
-</div>
+  <div id="area-impressao"></div>
 
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<script src="js/firebaseconfig.js"></script>
-<script src="js/estoque.js"></script>
+  <script type="module" src="js/app.js"></script>
 </body>
 </html>
